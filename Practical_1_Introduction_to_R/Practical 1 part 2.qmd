@@ -1,0 +1,44 @@
+---
+title: "Practical_1_Introduction_to_R/prac1_exercises.qmd"
+author: "Celia"
+---
+round the number 3.14159 to the nearest whole number.
+```{r}
+r <- round(3.1415926, digits = 2)
+print(r)
+```
+sequence
+```{r}
+print(seq(1, 10, 2))
+print(seq(5, 15, 5))
+print(seq(by = 2, from = 1, to = 10))
+print(seq(by = 5, to = 15, from = 5))
+```
+repeat the number 5, 7 times
+```{r}
+print(rep(5,7))
+```
+create character, numerical and logical variables, print them, then check their classes.
+```{r}
+x <- 12353
+print(class(x))
+x <- FALSE
+print(class(x))
+x <- "hi"
+print(class(x))
+```
+
+```{r}
+cell_ID1 <- "CX1"
+cell_ID2 <- "CX2"
+
+treated1 <- TRUE
+treated2 <- FALSE
+
+num_cells_before1 <- 5415
+num_cells_before2 <- 8123
+
+num_cells_after1 <- 1432
+num_cells_after2 <- 7543
+
+
