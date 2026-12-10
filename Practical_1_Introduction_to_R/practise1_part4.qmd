@@ -1,0 +1,65 @@
+---
+title: "Practical_1_Introduction_to_R/ukhsa_data_analysis.qmd"
+author: "Celia"
+---
+Obtain functions from the tidyverse package collection for data science and from the gt package for visualising data frames.
+```{r}
+library(tidyverse)
+library(gt)
+```
+
+```{r}
+all_my_pets <- c("dog", "horse", "guinea pig", "chicken", "cat")
+my_favorite_pet <- (all_my_pets[4])
+print(my_favorite_pet)
+```
+
+```{r}
+my_data_frame <- tibble(
+  cell_ID = c("CX1","CX2"),
+  treated = c("TRUE","FALSE"),
+  num_cells_before = c(5415,1432),
+  num_cells_after = c(8123,7543)
+)
+
+gt(my_data_frame)
+```
+```{r}
+weather <- read_csv("data/weather_data.csv")
+gt(weather)
+```
+reading CSV
+```{r}
+weather <- read_csv("data/weather_data.csv")
+gt(weather)
+```
+```{r}
+library(tidyverse)
+library(gt)
+rhinovirus <- read_csv("data/ukhsa-chart-download-rhinovirus.csv")
+
+gt(head(rhinovirus))
+```
+draw basic graphs in R
+```{r}
+weather <- read_csv("data/weather_data.csv")
+ggplot(weather)
+ggplot(weather, aes(
+  x = observation_time,
+  y = temperature_c
+))
+ggplot(weather, aes(
+  x = observation_time,
+  y = temperature_c
+)) +
+  geom_line()
+ggplot(weather, aes(
+  x = observation_time,
+  y = temperature_c
+)) +
+  geom_line(colour = "red") +
+  xlab("Date") +
+  ylab("Temp (C)") +
+  ggtitle("Temperature by Date")
+```
+

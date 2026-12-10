@@ -1,0 +1,45 @@
+---
+title: "Practical_1_Introduction_to_R/ukhsa_data_analysis.qmd"
+---
+```{r}
+library(tidyverse)
+library(gt)
+```
+
+```{r}
+antibiotics <- read_csv("../data/ukhsa_chart_download_antibiotics.csv")
+
+gt(head(antibiotics))
+```
+```{r}
+# Convert to Date first (adjust format if your dates are DD/MM/YYYY, e.g., format = "%d/%m/%Y")
+antibiotics$date <- as.Date(antibiotics$date)
+
+ggplot(antibiotics, aes(
+  x = date,
+  y = metric_value,
+  group = 1
+))+
+  geom_line(colour = "blue") +
+  geom_point(colour = "blue", size = 1) +
+  xlab("Date")+
+  ylab("Defined Daily Doses")+
+  ggtitle("DID by Date")+
+  scale_x_date(
+    date_breaks = "1 year",
+    date_labels = "%Y"
+  )
+```
+```{r}
+rhinovirus <- read_csv("../data/ukhsa-chart-download-rhinovirus.csv")
+
+gt(head(rhinovirus))
+```
+```{r}
+ggplot(rhinovirus, aes(
+  x = date,
+  y = metric_value
+)) +
+  geom_line()
+```
+

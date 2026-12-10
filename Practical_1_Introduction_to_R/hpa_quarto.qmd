@@ -1,0 +1,17 @@
+---
+title: "HPA analysis"
+author: "Celia"
+---
+
+Investigate the distribution of proteins in various regions of the mammalian brain.
+In human, cerebral cortex "180", basal ganglia "83", thalamus "57", hypothalamus "110"; in pig, cerebral cortex "109", basal ganglia "157", thalamus "31", hypothalamus "45"; in mouse, cerebral cortex "55", basal ganglia "185", thalamus "60", hypothalamus "98"
+
+```{r}
+hp <- sum(180, 83, 57, 110)
+pp <- sum(109, 157, 31, 45)
+mp <- sum(55, 185, 60, 98)
+print(hp)
+print(pp)
+print(mp)
+```
+Human had the highest number of genes with regionally elevated expression

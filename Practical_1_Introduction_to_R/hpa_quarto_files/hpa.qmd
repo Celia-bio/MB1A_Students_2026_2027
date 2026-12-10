@@ -1,0 +1,9 @@
+---
+title: "Forebrain"
+---
+total number of genes with regionally elevated expression in the forebrain (including the cerebral cortex, basal ganglia, thalamus and hypothalamus) regions in human, pig and mouse
+
+```{r}
+total_elevated <- sum(210, 93, 54, 109)
+print(total_elevated)
+```

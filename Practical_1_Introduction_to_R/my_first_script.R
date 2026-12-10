@@ -1,3 +1,3 @@
 my_name <- "Celia"
-my_age <- "18 years old"
-print(paste("My name is",my_name,"and I am",my_age))
+my_age <- "18"
+print(paste("My name is", my_name, "and I am", my_age, "years old"))
