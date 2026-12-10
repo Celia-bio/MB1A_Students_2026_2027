@@ -1,0 +1,14 @@
+---
+title: "Practical_2_Data_Frames_and_Plots/visualisation_exercise"
+author: "Celia"
+---
+pipe oparator
+```{r}
+input_vec <- c(5, -10, 4, -3)
+myresult <- input_vec |> 
+            mean() |>
+            abs() |>
+            round()
+print(myresult)
+```
+

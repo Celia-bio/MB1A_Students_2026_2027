@@ -1,0 +1,9 @@
+---
+title: "prac2_exercises.qmd"
+---
+```{r}
+library(gt)
+library(maps)
+library(tidyverse)
+```
+
