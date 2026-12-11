@@ -1,0 +1,184 @@
+---
+title: "worked_example.qmd"
+---
+
+```{r}
+library(gt)
+library(maps)
+library(tidyverse)
+```
+
+```{r}
+bird_breeding_sites <- read_csv("../data/breeding_site_locations.csv")
+gt(bird_breeding_sites)
+```
+```{r}
+bird_migration_sites <- read.csv("../data/migratory_connectivity_dataset.csv")
+gt(head(bird_migration_sites))
+```
+``
+```{r}
+glimpse(bird_migration_sites)
+```
+```{r}
+bird_breeding_selected <- bird_breeding_sites |>
+  select(Site, Longitude, Latitude) |>
+  distinct() |>
+  rename(Breeding_Longitude = Longitude, Breeding_Latitude = Latitude)
+
+gt(bird_breeding_selected)
+```
+```{r}
+bird_migration_selected <- bird_migration_sites |>
+  select(Site, winterLongitude, winterLatitude, pslon, pslat, iblon, iblat, awestlon, awestlat) |>
+  distinct() |>
+  rename(Winter_Longitude = winterLongitude, Winter_Latitude = winterLatitude, Stopover_Longitute = pslon, Stopover_Latitude = pslat, Iberian_Longitude = iblon, Iberian_Latitude = iblat, Westmost_Longitude = awestlon, Westmost_Latitude = awestlat)
+
+gt(bird_migration_selected)
+```
+```{r}
+bird_breeding_exc <- bird_breeding_selected |> filter(Site != "Spain")
+gt(bird_breeding_exc)
+
+bird_migration_exc <- bird_migration_selected |> filter(Site != "Spain")
+gt(bird_migration_exc)
+```
+```{r}
+bird_migration_grouped <- bird_migration_exc |> group_by(Site)
+
+gt(bird_migration_grouped)
+
+bird_migration_summary <- bird_migration_grouped |>
+  summarise(
+    Stopover_Latitude = median(Stopover_Latitude, na.rm = TRUE),
+    Stopover_Longitude = median(Stopover_Longitute, na.rm = TRUE),
+    Iberian_Latitude = median(Iberian_Latitude, na.rm = TRUE),
+    Iberian_Longitude = median(Iberian_Longitude, na.rm = TRUE),
+    Westmost_Latitude = median(Westmost_Latitude, na.rm = TRUE),
+    Westmost_Longitude = median(Westmost_Longitude, na.rm = TRUE),
+    Winter_Latitude = median(Winter_Latitude, na.rm = TRUE),
+    Winter_Longitude = median(Winter_Longitude, na.rm = TRUE)
+  )
+
+gt(bird_migration_summary)
+```
+
+```{r}
+combined_bird_data <- full_join(bird_breeding_exc, bird_migration_summary)
+gt(combined_bird_data)
+```
+```{r}
+combined_bird_piv <- combined_bird_data |>
+  pivot_longer(
+    cols = ends_with(c("_Longitude", "_Latitude")),
+    names_sep = "_",
+    names_to = c("Location_Type", ".value")
+  )
+
+gt(combined_bird_piv)
+```
+
+```{r}
+keep_spring <- c("Breeding", "Stopover", "Winter")
+spring_data <- combined_bird_piv |> filter(Location_Type %in% keep_spring)
+gt(spring_data)
+
+keep_autumn <- c("Breeding", "Iberian", "Westmost", "Winter")
+autumn_data <- combined_bird_piv |> filter(Location_Type %in% keep_autumn)
+gt(autumn_data)
+```
+```{r}
+write_csv(spring_data, "output/birds_spring.csv")
+write_csv(autumn_data, "output/birds_autumn.csv")
+```
+```{r}
+# Creates the "output" folder if it doesn't already exist
+dir.create("output", showWarnings = FALSE)
+
+# Now save the file
+write_csv(spring_data, "output/birds_spring.csv")
+write_csv(autumn_data, "output/birds_autumn.csv")
+```
+
+```{r}
+ggplot(spring_data, aes(
+  x = Longitude,
+  y = Latitude
+)) +
+  geom_point()
+
+```
+```{r}
+min_lon <- spring_data |> 
+  pull(Longitude) |>
+  min()
+max_lon <- spring_data |> 
+  pull(Longitude) |>
+  max()
+min_lat <- spring_data |> 
+  pull(Latitude) |>
+  min()
+max_lat <- spring_data |> 
+  pull(Latitude) |>
+  max()
+my_variables <- c(min_lon, max_lon, min_lat, max_lat)
+print (my_variables)
+```
+
+```{r}
+ggplot(
+  spring_data,
+  aes(x = Longitude, y = Latitude, color = Site, shape = Location_Type)
+) +
+  geom_point(size = 3) +
+  annotation_borders(linewidth = 0.5) +
+  coord_quickmap(
+    xlim = c(min_lon - 2, max_lon + 2),
+    ylim = c(min_lat - 2, max_lat + 2)
+  ) +
+  geom_path(aes(group = Site)) +
+  scale_color_brewer(palette = "Pastel1") +
+  ggtitle("Pied Flycatcher Spring Migration Routes") +
+  xlab("Longitude (°)") +
+  ylab("Latitude (°)") +
+  theme_minimal()
+```
+
+```{r}
+min_lon_au <- autumn_data |> 
+  pull(Longitude) |>
+  min()
+max_lon_au <- autumn_data |> 
+  pull(Longitude) |>
+  max()
+min_lat_au <- autumn_data |> 
+  pull(Latitude) |>
+  min()
+max_lat_au <- autumn_data |> 
+  pull(Latitude) |>
+  max()
+my_var <- c(min_lon_au, max_lon_au, min_lat_au, max_lat_au)
+print (my_variables)
+```
+
+```{r}
+ggplot(autumn_data, aes(
+  x = Longitude,
+  y = Latitude,
+  colour = Site,
+  shape = Location_Type
+)) +
+  geom_point(size = 2)+
+  annotation_borders(linewidth = 0.5) +
+  coord_quickmap(
+    xlim = c(min_lon - 2, max_lon + 2),
+    ylim = c(min_lat - 2, max_lat + 2)
+  ) +
+  geom_path(aes(group = Site)) +
+  ggtitle("Pied Flycatcher Autumn Migration Routes") +
+  xlab("Longitude (°)") +
+  ylab("Latitude (°)")
+```
+
+
+
