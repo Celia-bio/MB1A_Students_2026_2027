@@ -2,8 +2,76 @@
 title: "visualisation_exercise"
 ---
 ```{r}
-library(gt)
-library(maps)
 library(tidyverse)
+library(gt)
+library(janitor)
+library(lubridate)
+```
+
+```{r}
+setwd("/Users/celia/MB1A_Students_2026_2027/Practical_2_Data_Frames_and_Plots")
+bat_migration <- read_csv("data/movebank_data.csv")
+gt(bat_migration)
+```
+```{r}
+locations <- read_csv("../data/movebank_data.csv") |>
+  clean_names() |>
+  mutate(date = as_date(timestamp))
+```
+```{r}
+loc_selected <- locations |> select(
+  date,
+  individual_local_identifier,
+  location_long, location_lat
+)
+
+gt(head(loc_selected))
+
+```
+```{r}
+loc_grouped <- loc_selected |>
+  group_by(date, individual_local_identifier)
+loc_sum <- loc_grouped |>
+  summarise(
+    Longitude = median(location_long, na.rm = TRUE),
+    Latitude = median(location_lat, na.rm = TRUE)
+  )
+
+gt(head(loc_sum))
+```
+```{r}
+min_lon <- loc_sum |> 
+  pull(Longitude) |>
+  min()
+max_lon <- loc_sum |> 
+  pull(Longitude) |>
+  max()
+min_lat <- loc_sum |> 
+  pull(Latitude) |>
+  min()
+max_lat <- loc_sum |> 
+  pull(Latitude) |>
+  max()
+my_variables <- c(min_lon, max_lon, min_lat, max_lat)
+print (my_variables)
+```
+
+```{r}
+ggplot(loc_sum, aes(
+  y = Latitude,
+  x = Longitude,
+  colour = individual_local_identifier
+)) +
+  geom_point(size = 1) +
+  annotation_borders(linewidth = 0.5) +
+  coord_quickmap(
+    xlim = c(min_lon - 2, max_lon + 2),
+    ylim = c(min_lat - 2, max_lat + 2)
+  ) +
+  ggtitle("migration of bat") +
+  scale_color_brewer(palette = "Set1") +
+  xlab("Longitude (°)") +
+  ylab("Latitude (°)") +
+  theme_minimal()
 ```
 

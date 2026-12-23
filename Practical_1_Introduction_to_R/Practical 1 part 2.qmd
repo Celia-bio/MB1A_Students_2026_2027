@@ -42,3 +42,8 @@ num_cells_after1 <- 1432
 num_cells_after2 <- 7543
 
 
+cell1_vec <- c(cell_ID1,treated1,num_cells_before1,num_cells_after1)
+cell2_vec <- c(cell_ID2,treated2,num_cells_before2,num_cells_after2)
+print(cell1_vec)
+print(cell2_vec)
+```
