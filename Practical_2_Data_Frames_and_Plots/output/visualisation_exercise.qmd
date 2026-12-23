@@ -1,0 +1,9 @@
+---
+title: "visualisation_exercise"
+---
+```{r}
+library(gt)
+library(maps)
+library(tidyverse)
+```
+
